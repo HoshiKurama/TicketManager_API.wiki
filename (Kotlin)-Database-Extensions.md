@@ -41,9 +41,16 @@ TicketManager currently has two database interfaces:
 - `AsyncDatabase`: used by `register1()` and relies on Kotlin's Coroutines. Hence, most functions are suspending and return the expected type.
 - `CompletableFutureAsyncDatabase`: used by `register2()` and relies on Java's CompletableFutures. Hence, all functions are non-suspending and return the type wrapped in a CompletableFuture.
 
-Internally, `CompletableFutureAsyncDatabase` instances are wrapped with an adapter which converts it to an `AsyncDatabase`.
+Internally, `CompletableFutureAsyncDatabase` instances are wrapped with an adapter which converts it to an `AsyncDatabase`. All functions are expected to operate in a multi-threaded environment, ideally non-blocking. The only two functions which are expected to block are the `closeDatabase()` and `initializeDatabase()` functions. More information can also be found as Javadoc comments on the API.
 
-
+# Disabling Plugin
+Due to plugin load order, extensions must manually tell their database when to disable. Luckily, the API makes that easy. Remember that weird handler from before?
 ```kotlin
-
+val handler = registry?.register1("MyDatabase") { MyDatabase() }
+```
+Well, it's time to use it! This is actually a function which will call your implementation's `closeDatabase()` function. In your `onDisable()` function, invoke it. It doesn't matter if your plugin is currently in use or not. The registry will only let that function work if your implementation is active.
+```kotlin
+override fun onDisable() {
+   handle?.invoke()
+}
 ```
