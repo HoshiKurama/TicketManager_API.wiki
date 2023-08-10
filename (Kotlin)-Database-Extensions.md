@@ -1,7 +1,5 @@
 Database Extensions allow for users to provide custom database solutions to the main plugin. TicketManager should always load before your plugin. Please specify this in your plugin's configuration file.
 
-TODO: TALK ABOUT HOW TM IS VERY MULTITHREADED AND CONCURRENT
-
 # Registration
 Registration is handled on Bukkit platforms via the ServicesManager class. This should be done during `onEnable()`.
 ```kotlin
