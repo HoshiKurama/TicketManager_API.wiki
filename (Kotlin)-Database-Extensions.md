@@ -1,5 +1,7 @@
 Database Extensions allow for users to provide custom database solutions to the main plugin. TicketManager should always load before your plugin. Please specify this in your plugin's configuration file.
 
+TODO: TALK ABOUT HOW TM IS VERY MULTITHREADED AND CONCURRENT
+
 # Registration
 Registration is handled on Bukkit platforms via the ServicesManager class. This should be done during `onEnable()`.
 ```kotlin
@@ -35,6 +37,11 @@ Make sure to store this handler somewhere safe! It'll be used in the `onDisable(
 
 
 # Implementation Details
+TicketManager currently has two database interfaces:
+- `AsyncDatabase`: used by `register1()` and relies on Kotlin's Coroutines. Hence, most functions are suspending and return the expected type.
+- `CompletableFutureAsyncDatabase`: used by `register2()` and relies on Java's CompletableFutures. Hence, all functions are non-suspending and return the type wrapped in a CompletableFuture.
+
+Internally, `CompletableFutureAsyncDatabase` instances are wrapped with an adapter which converts it to an `AsyncDatabase`.
 
 
 ```kotlin
