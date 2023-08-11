@@ -26,7 +26,7 @@ fun register2(
 ): () -> Unit
 ```
 ⠀  
-Both functions accept a database name (users paste this verbatim in the TM config file) and a builder function used by TicketManager to construct the database object. All values are overridable, including CACHED_H2 shipped with the plugin. It is advised that developers also put config reading in the builder to make it hot-reloadable for end-users. For example:
+Both functions accept a database name (users paste this verbatim in the TM config file) and a builder function used by TicketManager to construct the database object. All values are overridable, including CACHED_H2 shipped with the plugin. It is advised that developers also put config reading in the builder to make it hot-reloadable for end-users. Below is an example of a registration.
 ```kotlin
 val handler = registry?.register1("MyDatabase") { MyDatabase() }
 ```
@@ -39,7 +39,7 @@ TicketManager currently has two database interfaces:
 - `AsyncDatabase`: used by `register1()` and relies on Kotlin's Coroutines. Hence, most functions are suspending and return the expected type.
 - `CompletableFutureAsyncDatabase`: used by `register2()` and relies on Java's CompletableFutures. Hence, all functions are non-suspending and return the type wrapped in a CompletableFuture.
 
-Internally, `CompletableFutureAsyncDatabase` instances are wrapped with an adapter which converts it to an `AsyncDatabase`. All functions are expected to operate in a multi-threaded environment, ideally non-blocking. The only two functions which are expected to block are the `closeDatabase()` and `initializeDatabase()` functions. More information can also be found as Javadoc comments on the API.
+Internally, `CompletableFutureAsyncDatabase` instances are wrapped with an adapter which converts it to an `AsyncDatabase`. Database implmentation must **will** operate in a multi-threaded setting. The only two functions which are expected to block are the `closeDatabase()` and `initializeDatabase()` functions. More information can also be found as Javadoc comments on the API.
 
 # Disabling Plugin
 Due to plugin load order, extensions must manually tell their database when to disable. Luckily, the API makes that easy. Remember that weird handler from before?
