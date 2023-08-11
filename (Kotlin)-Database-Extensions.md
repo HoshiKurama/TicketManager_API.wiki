@@ -3,7 +3,7 @@ Database Extensions allow for users to provide custom database solutions to the 
 # Registration
 Registration is handled on Bukkit platforms via the ServicesManager class. This should be done during `onEnable()`.
 ```kotlin
-override fun onEnable() {{
+override fun onEnable() {
     val registry = Bukkit.getServicesManager()
         .getRegistration(TicketManagerDatabaseRegister::class.java)
         ?.provider
