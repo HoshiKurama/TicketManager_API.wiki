@@ -29,39 +29,20 @@ dependencies {
 }
 ```
 
-# Step 2: relocate Kotlin(x) dependencies
-
-
-
-
-
-
-
-The Paper/Spigot platform versions rely on specific Kotlin(x) libraries that are shaded and relocated into TM:Core. To prevent classloader problems, do not include the following dependencies in your final JAR:
+# Step 2: exclude Kotlin(x) dependencies
+TM:SE for Paper/Spigot relies on specific Kotlin(x) libraries that are shaded and relocated into TM:Core _(Fabric version relies on the Fabric Language Kotlin Mod)_. To prevent classloader errors, developers targeting these platforms should **not** include the following dependencies in the final jar:
 - `kotlin-reflect`
 - `kotlinx-coroutines-core-jvm`
 - `kotlinx-coroutines-core`
 - `kotlinx-datetime-jvm`
 - `kotlinx-serialization-json-jvm`
+Specific versions are available in the latest `build.gradle.kts` for any particular SE platform.
 
-
-Please refer to the versions specified in the `build.gradle.kts` for your particular platform.
-
-
-# Relocating Kotlin(x) Dependencies
-Kotlin developers must take extra steps to ensure that their plugin plays nicely with TicketManager. The plugin includes these libraries:
-- kotlin-reflect
-- kotlinx-coroutines-core-jvm
-- kotlinx-coroutines-core
-- kotlinx-datetime-jvm
-- kotlinx-serialization-json-jvm
-
-To ensure your plugin operates smoothly with TicketManager, the libraries above should not be included in the final jar and instead be relocated to TicketManager's version. Developers can use the ShadowGradle plugin if on Gradle. Their team also has documentation on how to set the plugin up.
-
-| Original Location | Relocated Location |
-|--|--|
-| kotlin | com.github.hoshikurama.ticketmanager.shaded.kotlin |
-| kotlinx | com.github.hoshikurama.ticketmanager.shaded.kotlinx |
-
-
-If planing to ship a JAR with dependencies included, make sure the listed libraries are excluded. Users don't need to worry about this step if they aren't using ShadowGradle to include dependencies in the final JAR.
+# Step 3: relocate Kotlin(x) dependencies
+Once these libraries are gone from your jar, you'll need to point all references to TM:Core's version. If using ShadowGradle:
+```kotlin
+tasks.shadowJar {
+    relocate("kotlin", "com.github.hoshikurama.ticketmanager.shaded.kotlin")
+    relocate("kotlinx", "com.github.hoshikurama.ticketmanager.shaded.kotlinx")
+}
+```
