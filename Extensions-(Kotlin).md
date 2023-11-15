@@ -5,10 +5,10 @@ Extensions are the most powerful form of TicketManager flexibility, allowing dev
 
 
 # Plugin Configuration File
-Depending on your platform, your plugin configuration file will need some additions:
+Depending on your platform, your plugin/mod configuration file will need some additions:
 <table>
 <tr><th> Platform </th><th> File Name </th><th> Addition </th></tr>
-<tr><td> Spigot </td><td> `plugin.yml` </td>
+<tr><td> Spigot </td><td> <code>plugin.yml</code> </td>
 <td>
 
 ```yml
@@ -17,7 +17,8 @@ loadbefore: [TicketManager]
 ```
 
 </td></tr>
-<tr><td> Paper </td><td> `paper-plugin.yml` </td><td>  
+<tr>
+  <td> Paper </td><td> <code>paper-plugin.yml</code> </td><td>  
 
 ```yml
 dependencies:  
@@ -33,24 +34,33 @@ dependencies:
 ```
 
 </td></tr>
-<tr><td> Fabric </td><td> `fabric.mod.json` </td><td> TODO! Still working on this</td></tr>
+<tr><td> Fabric </td><td> <code>fabric.mod.json</code> </td><td>
+
+```json
+{
+  "depends": {
+    "ticketmanager": ">=<VERSION HERE>"
+  }
+}
+```
+
+</td></tr>
 </table>
 
 
-# Registration
-
-
 # Extension Types
-Not all extensions are the same. Some outright replace TicketManager functionality 
+Not all extensions are the same. Some only augment how TicketManager runs while others outright replace functionality. Knowing the difference is crucial to building a functioning extension.
 
+_Important Note: The registry and extension types listed here are used natively by both TicketManager and Kotlin developers. Java developers should use the TM:API Java module, which have the same names but with Java appended to the end._
 
+### Extensions which Replace:
+<table>
+  <tr>
+    <td><code>ConfigExtension</code></td>
+    <td><code>DatabaseExtension</code></td>
+    <td><code>LocaleExtension</code></td>
+    <td><code>PermissionExtension</code></td>
+  </tr>
+</table>
 
-
-
-
-
-However, with great power comes great responsibility. Many of these _define_ how TicketManager operates and thus lack any form of exception handling.
-
-
-
-Database Extensions allow for users to provide custom database solutions to the main plugin. TicketManager should always load before your plugin. Please specify this in your plugin's configuration file.
+These types are the most powerful because they replace any functionality with their own. TicketManager cannot operate without any of them, so any uncaught exceptions will make the application fail startup. Additionally the registry will only accept one successful registration per listed type. TicketManager will only register its default implementation if the associated registry is still empty during initialization.
