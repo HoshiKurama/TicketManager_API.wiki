@@ -36,6 +36,7 @@ TM:SE for Paper/Spigot relies on specific Kotlin(x) libraries that are shaded an
 - `kotlinx-coroutines-core`
 - `kotlinx-datetime-jvm`
 - `kotlinx-serialization-json-jvm`
+
 Specific versions are available in the latest `build.gradle.kts` for any particular SE platform.
 
 # Step 3: relocate Kotlin(x) dependencies
