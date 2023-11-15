@@ -30,7 +30,7 @@ dependencies {
 ```
 
 # Step 2: exclude Kotlin(x) dependencies
-TM:SE for Paper/Spigot relies on specific Kotlin(x) libraries that are shaded and relocated into TM:Core _(Fabric version relies on the Fabric Language Kotlin Mod)_. To prevent classloader errors, developers targeting these platforms should **not** include the following dependencies in the final jar:
+TM:SE for Paper/Spigot relies on specific Kotlin(x) libraries that are shaded and relocated into TM:Core _(Fabric version relies on the Fabric Language Kotlin Mod)_. Thus, to prevent classloader errors on non-Fabric platforms, developers targeting these platforms should **not** include the following dependencies in the final jar:
 - `kotlin-reflect`
 - `kotlinx-coroutines-core-jvm`
 - `kotlinx-coroutines-core`
