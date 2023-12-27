@@ -1,1 +1,1 @@
-Welcome to the TicketManager_API wiki!
+Welcome to the TicketManager API wiki! Check out the links in the side bar to explore getting started with the API.
