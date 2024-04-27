@@ -31,6 +31,6 @@ Runnable cancelListener = TicketManagerJava.EventBus.subscribe(TMEvent.class, (e
 cancelListener.run();
 ```
 
-The `subscribe()` method allows developers to listen for any event class or event interface that inherits from `TMEvent`. When listening to interfaces, all events which inherit from that interface will be forwarded to the listener. Additionally, all subscriptions return a handle to unsubscribe themselves. Simply invoke the Runnable to unsubscribe. The event bus allows new subscriptions to be created and destroyed at any time and on any thread. All events are documented in com.github.hoshikurama.ticketmanager.api.events.
+The `subscribe()` method allows developers to listen for any event class or event interface that inherits from `TMEvent`. When listening to interfaces, all events which inherit from that interface will be forwarded to the listener. Additionally, all subscriptions return a handle to unsubscribe themselves. Simply invoke the Runnable to unsubscribe. The event bus allows new subscriptions to be created and destroyed at any time and on any thread. All events are documented in `com.github.hoshikurama.ticketmanager.api.events`.
 
 *Note: Technically there are two subscribe functions in the Java module. One is marked as deprecated and will be removed if TicketManager has an API 12.*
