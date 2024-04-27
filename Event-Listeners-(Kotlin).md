@@ -1,4 +1,4 @@
-At TicketManager's core lies a powerful event system built specifically for Kotlin developers. To access this system, use the global `TicketManager` object followed by the `EventBus` property. The event bus has a single function: `subscribe()`:
+TicketManager contains a flexible event system built specifically for Kotlin developers. To access this system, use the global `TicketManager` object followed by the `EventBus` property. The event bus has a single function: `subscribe()`:
 
 ```kotlin
 // Simple helper function for example
