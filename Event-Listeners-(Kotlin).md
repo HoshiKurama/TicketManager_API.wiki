@@ -1,14 +1,24 @@
 At TicketManager's core lies a powerful event system built specifically for Kotlin developers. To access this system, use the global `TicketManager` object followed by the `EventBus` property. The event bus has a single function: `subscribe()`:
 
 ```kotlin
-// Subscribe to all TicketCreateEvent events
-TicketManager.EventBus.subscribe<TicketCreateEvent> {
-    println("${it.creator} created ticket #${it.id}")
+// Simple helper function for example
+fun getNameOf(creator: Creator) = when (creator) {
+    is Creator.User -> "Player (UUID = ${creator.uuid})"
+    is Creator.Console -> "Console"
+    else -> throw IllegalStateException("Not possible in this context!")
 }
 
-// Subscribe to all events which implement TicketEvent.WithAction
-TicketManager.EventBus.subscribe<TicketEvent.WithAction> {
-    println("${it.commandSender.eg} modified ${it.action.user.eg}'s ticket!")
+
+// Subscribe to all TicketCreateEvent events
+TicketManager.EventBus.subscribe<TicketCreateEvent> {
+    println("${getNameOf(it.creator)} created ticket #${it.id}")
+}
+
+// Subscribe to all events which implement TicketEvent.SingleTicketAction
+TicketManager.EventBus.subscribe<TicketEvent.SingleTicketAction> {
+    val creator = it.creator.run(::getNameOf)
+    val actor = it.action.user.run(::getNameOf)
+    println("$actor modified $creator's ticket!")
 }
 
 // Subscribe to all possible events
