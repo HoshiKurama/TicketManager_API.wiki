@@ -31,7 +31,9 @@ val cancelListener = TicketManager.EventBus.subscribe<TMEvent> {
 cancelListener()
 ```
 
-TicketManager's event bus allows developers to listen to both classes and interfaces so long as they inherit from `TMEvent`. When listening to interfaces, all events which inherit from that interface will be forwarded to the listener. Additionally, all subscriptions return a handle to unsubscribe themselves. Simply invoke the function to unsubscribe. The event bus allows new subscriptions to be created and destroyed at any time and on any thread. All events are documented in `com.github.hoshikurama.ticketmanager.api.events`.
+TicketManager's event bus allows developers to listen to both classes and interfaces so long as they inherit from `TMEvent`. When listening to interfaces, all events which inherit from that interface will be forwarded to the listener. Additionally, all subscriptions return a handle to unsubscribe themselves. Simply invoke the function to unsubscribe. The event bus allows new subscriptions to be created and destroyed at any time and on any thread. All events are documented in `com.github.hoshikurama.ticketmanager.api.events`.  
+
+![Image of the hierarchy of events and interfaces](https://i.imgur.com/BApiPJc.png)
 
 ###### Important
 Behind the scenes, the subscribe function is actually reified. However, because it is reified, kotlin developers are directly accessing the `EventBus` class, and its internals are exposed for inlining purposes. All bus internals are contained behind the `internal` property to eliminate accidental access of internals. _Please do not access the internal property unless you have a very good reason for doing so!_
