@@ -45,5 +45,10 @@ Once these libraries are gone from your jar, you'll need to point all references
 tasks.shadowJar {
     relocate("kotlin", "com.github.hoshikurama.ticketmanager.shaded.kotlin")
     relocate("kotlinx", "com.github.hoshikurama.ticketmanager.shaded.kotlinx")
+
+    // If you have no plans of shading anything into your final JAR, add this:
+    dependencies {
+        include(dependency("ignore:ignore:*"))
+    }
 }
 ```
