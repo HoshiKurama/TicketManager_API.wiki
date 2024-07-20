@@ -12,4 +12,4 @@ TicketManager's API provides developers an extensive toolset to natively modify 
 [Project Setup](https://github.com/HoshiKurama/TicketManager_API/wiki/Project-Setup-(Kotlin)) **|** [Extension Classes](https://github.com/HoshiKurama/TicketManager_API/wiki/Extension-Classes-(Kotlin)) **|** [Event Listeners](https://github.com/HoshiKurama/TicketManager_API/wiki/Event-Listeners-(Kotlin))
 
 ###### Java Developers
-Project Setup **|** Extension Classes **|** [Event Listeners](https://github.com/HoshiKurama/TicketManager_API/wiki/Event-Listeners-(Java))
+Project Setup **|** [Extension Classes](https://github.com/HoshiKurama/TicketManager_API/wiki/Extension-Classes-(Java)) **|** [Event Listeners](https://github.com/HoshiKurama/TicketManager_API/wiki/Event-Listeners-(Java))
