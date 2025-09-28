@@ -43,9 +43,6 @@ Specific versions are available in the latest `build.gradle.kts` for any particu
 Once these libraries are gone from your jar, you'll need to point all references to TM:Core's version. If using ShadowGradle:
 ```kotlin
 tasks.shadowJar {
-    relocate("kotlin", "com.github.hoshikurama.ticketmanager.shaded.kotlin")
-    relocate("kotlinx", "com.github.hoshikurama.ticketmanager.shaded.kotlinx")
-
     // If you have no plans of shading anything into your final JAR, add this:
     dependencies {
         include(dependency("ignore:ignore:*"))
