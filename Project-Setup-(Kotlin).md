@@ -36,14 +36,14 @@ TM:SE for Paper/Spigot relies on specific Kotlin(x) libraries that are shaded an
 - `kotlinx-coroutines-core`
 - `kotlinx-datetime-jvm`
 - `kotlinx-serialization-json-jvm`
+- `kotlin-stdlib-jdk8`
 
 Specific versions are available in the latest `build.gradle.kts` for any particular SE platform.
 
-# Step 3: relocate Kotlin(x) dependencies
-Once these libraries are gone from your jar, you'll need to point all references to TM:Core's version. If using ShadowGradle:
+# Extra Step
+This part is unnecessary and kept here more for legacy purposes and as a helpful reference. If you need ShadowJar for relocating but don't want anything shaded, you can use this:
 ```kotlin
 tasks.shadowJar {
-    // If you have no plans of shading anything into your final JAR, add this:
     dependencies {
         include(dependency("ignore:ignore:*"))
     }
