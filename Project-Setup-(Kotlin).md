@@ -30,7 +30,7 @@ dependencies {
 ```
 
 # Step 2: exclude Kotlin(x) dependencies
-TM:SE relies on specific Kotlin(x) libraries that are shaded into TM:Core _(Fabric version relies on the Fabric Language Kotlin Mod)_. This is not an issue if you don't plan on shading dependencies like ShadowJar. If you plan to shade dependencies, developers should **not** include the following dependencies in the final jar to prevent classloader issues:
+TM:SE relies on specific Kotlin(x) libraries that are shaded into TM:Core _(Fabric version relies on the Fabric Language Kotlin Mod)_. This is not an issue if you don't plan on shading or relocating dependencies using a tool like ShadowJar. If you plan to shade dependencies, developers should **not** include the following dependencies in the final jar to prevent classloader issues:
 - `kotlin-reflect`
 - `kotlinx-coroutines-core-jvm`
 - `kotlinx-coroutines-core`
